@@ -2,7 +2,7 @@
 
 **Sistema Multiagente de Inteligencia Artificial para el Procesamiento de Solicitudes de Ajuste de Horario**
 
-Proyecto final del curso CT10159 — Descubrimiento de Problemas y Diseño de Soluciones con IA.
+Proyecto final del curso — Descubrimiento de Problemas y Diseño de Soluciones con IA.
 Universidad Católica de Colombia · Ingeniería de Sistemas y Computación.
 
 ## ¿Qué hace?
