@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Multiagente AsistIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-orbs">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+    </button>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h1>Sistema Multiagente <span class="accent">AsistIA</span></h1>
+            <p class="subtitle">Procesamiento inteligente de solicitudes de ajuste de horario</p>
+            <p class="institutional">Universidad Católica de Colombia · Ingeniería de Sistemas y Computación</p>
+        </header>
+
+        <section class="card glass">
+            <div id="view-upload" class="view">
+                <div id="dropzone" class="dropzone">
+                    <div class="dropzone-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="dropzone-title">Arrastra el archivo Excel aquí</p>
+                    <p class="dropzone-sub">o haz clic para seleccionarlo</p>
+                    <p class="dropzone-formats">Formato aceptado: .xlsx</p>
+                    <input type="file" id="file-input" accept=".xlsx" hidden>
+                </div>
+
+                <div id="file-info" class="file-info hidden">
+                    <div class="file-info-left">
+                        <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <div>
+                            <p id="file-name" class="file-name"></p>
+                            <p id="file-size" class="file-size"></p>
+                        </div>
+                    </div>
+                    <button id="file-remove" class="file-remove" aria-label="Quitar archivo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button id="btn-process" class="btn btn-primary" disabled>
+                    <span>Procesar solicitudes</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="view-progress" class="view hidden">
+                <div class="progress-header">
+                    <div class="spinner"></div>
+                    <h2>Procesando solicitudes</h2>
+                    <p class="progress-hint">El sistema está analizando cada caso con la IA. Esto puede tardar unos minutos.</p>
+                </div>
+                <div class="progress-stats">
+                    <span id="progress-count" class="progress-count">0 de 0</span>
+                    <span id="progress-percent" class="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+                <p id="progress-current" class="progress-current"></p>
+            </div>
+
+            <div id="view-result" class="view hidden">
+                <div class="result-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h2 class="result-title">Procesamiento completado</h2>
+                <p class="result-sub">El archivo de resultados está listo para descargar.</p>
+                <div class="result-stats">
+                    <div class="stat">
+                        <span id="stat-total" class="stat-value">0</span>
+                        <span class="stat-label">Estudiantes</span>
+                    </div>
+                    <div class="stat stat-ok">
+                        <span id="stat-ok" class="stat-value">0</span>
+                        <span class="stat-label">Procesados</span>
+                    </div>
+                    <div class="stat stat-rev">
+                        <span id="stat-rev" class="stat-value">0</span>
+                        <span class="stat-label">Revisión manual</span>
+                    </div>
+                </div>
+                <a id="btn-download" class="btn btn-primary" href="#" download>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>Descargar Excel de resultados</span>
+                </a>
+                <button id="btn-restart" class="btn btn-ghost">Procesar otro archivo</button>
+            </div>
+
+            <div id="view-error" class="view hidden">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                </div>
+                <h2 class="error-title">Ocurrió un problema</h2>
+                <p id="error-message" class="error-message"></p>
+                <button id="btn-error-restart" class="btn btn-ghost">Intentar de nuevo</button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>La IA sintetiza y clasifica. El docente toma todas las decisiones académicas.</p>
+        </footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

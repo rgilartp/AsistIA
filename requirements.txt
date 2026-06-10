@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+langchain-groq
+langgraph
+langchain-core
+openpyxl
+python-dotenv
