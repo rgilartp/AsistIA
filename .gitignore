@@ -1,0 +1,13 @@
+# Entorno y credenciales
+.env
+venv/
+.venv/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Datos: no se suben solicitudes ni archivos de estudiantes (Ley 1581 de 2012)
+*.xlsx
+*.xls
+*.csv
