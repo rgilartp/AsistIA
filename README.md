@@ -4,6 +4,7 @@
 
 Proyecto final del curso — Descubrimiento de Problemas y Diseño de Soluciones con IA.
 Universidad Católica de Colombia · Ingeniería de Sistemas y Computación.
+*English summary [below](#english-summary).*
 
 ## ¿Qué hace?
 
@@ -14,6 +15,11 @@ Cada periodo académico, los docentes deben leer e interpretar manualmente cient
 - **Estado**: `PROCESADO CORRECTAMENTE` (caso claro, listo para decidir) o `REQUIERE REVISIÓN MANUAL` (caso complejo, resaltado en rojo).
 
 **Principio rector:** la IA sintetiza y clasifica; el docente toma todas las decisiones académicas.
+
+<p align="center">
+  <img src="docs/capturas/carga.png" alt="Pantalla para cargar el Excel de solicitudes" width="420">
+  <img src="docs/capturas/resultado.png" alt="Resultado del procesamiento con el resumen por estado" width="420">
+</p>
 
 ## Resultados
 
@@ -54,7 +60,7 @@ Requisitos: Python 3.12 o superior.
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/TU_USUARIO/AsistIA.git
+git clone https://github.com/rgilartp/AsistIA.git
 cd AsistIA
 
 # 2. Crear y activar el entorno virtual
@@ -85,3 +91,7 @@ Este repositorio contiene **únicamente el código fuente**. No incluye datos de
 ## Equipo
 
 Rodolfo Gilart
+
+## English summary
+
+AsistIA is a multi-agent AI system that processes students' schedule-adjustment requests written in free text. Faculty upload the Excel file exported from the institutional form, and the system returns a clean Excel with, for each student, a summary, the concrete actions (with course names normalized against the official catalog) and a status: processed, or flagged for manual review. The AI summarizes and classifies; faculty make every academic decision. Validated with 276 real requests from 145 students: 88% of the cases were processed automatically without technical errors, with 97% accuracy in classifying the type of adjustment. Built with LangGraph, LangChain and Llama 3.3 70B (via Groq), with a FastAPI backend that streams progress over SSE, and deployed on AWS EC2.
